@@ -46,8 +46,8 @@ func SafeJoin(root, relPath string) (string, error) {
 		return absRoot, nil
 	}
 
-	// Reject Windows drive letters or absolute paths.
-	if filepath.VolumeName(relPath) != "" || filepath.IsAbs(relPath) || strings.HasPrefix(relPath, "/") || strings.HasPrefix(relPath, `\`) {
+	// Reject Windows drive letters (cross-platform, since filepath.VolumeName is OS-specific) or absolute paths.
+	if hasWindowsDrivePrefix(relPath) || filepath.VolumeName(relPath) != "" || filepath.IsAbs(relPath) || strings.HasPrefix(relPath, "/") || strings.HasPrefix(relPath, `\`) {
 		return "", ErrPathTraversal
 	}
 
@@ -83,6 +83,10 @@ func SafeJoin(root, relPath string) (string, error) {
 	}
 
 	return candidate, nil
+}
+
+func hasWindowsDrivePrefix(p string) bool {
+	return len(p) >= 2 && p[1] == ':' && ((p[0] >= 'A' && p[0] <= 'Z') || (p[0] >= 'a' && p[0] <= 'z'))
 }
 
 func isWithinRoot(root, target string) bool {

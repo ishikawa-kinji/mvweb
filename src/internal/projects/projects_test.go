@@ -17,6 +17,7 @@ func TestSafeJoinBlocksTraversal(t *testing.T) {
 		`\Windows\System32`,
 		"foo\x00bar",
 		`C:\Windows`,
+		"d:/secret",
 	}
 	for _, p := range badPaths {
 		if _, err := SafeJoin(root, p); err == nil {

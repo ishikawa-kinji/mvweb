@@ -3,6 +3,7 @@
 .gitignore
 projects/
 docs/
+temp/
 dist-release/
 dist-docker/
 *.exe

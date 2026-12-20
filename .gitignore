@@ -17,6 +17,7 @@ src/internal/webui/dist/*
 !src/internal/webui/dist/.gitkeep
 
 # OS, editor & temporary files
+/temp/
 .DS_Store
 Thumbs.db
 *.log
