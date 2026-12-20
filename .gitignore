@@ -1,0 +1,25 @@
+# RPG Maker MV projects directory (contains independent per-project Git repos — MUST stay ignored!)
+/projects/
+
+# Compiled binaries
+/mvweb
+/mvweb.exe
+*.exe
+
+# Runtime SQLite database & WAL/SHM files
+*.db
+*.db-wal
+*.db-shm
+
+# Frontend dependencies & built SPA assets (keep .gitkeep for //go:embed all:dist)
+src/web/node_modules/
+src/internal/webui/dist/*
+!src/internal/webui/dist/.gitkeep
+
+# OS, editor & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.local

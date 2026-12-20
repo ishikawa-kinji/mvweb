@@ -1,0 +1,36 @@
+services:
+  mvweb:
+    build: .
+    container_name: mvweb
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      MVWEB_ADDR: ":8080"
+      MVWEB_DB_PATH: "/data/mvweb.db"
+      MVWEB_PROJECTS_DIR: "/projects"
+      # Cookie-Secure auf "true" setzen, sobald mvweb hinter HTTPS (Reverse Proxy) läuft:
+      MVWEB_COOKIE_SECURE: "false"
+      # Optionaler Erststart-Admin (wird nur angelegt, falls noch kein Admin existiert):
+      MVWEB_BOOTSTRAP_ADMIN_USER: "admin"
+      MVWEB_BOOTSTRAP_ADMIN_PASSWORD: "change-me-now"
+      # Optional: Web-VSCode (code-server) Integration für Spiel-Plugins:
+      # MVWEB_CODE_SERVER_URL_TEMPLATE: "https://code.example.local/?folder=/projects/{{projectId}}&file=js/plugins/{{filename}}"
+    volumes:
+      - mvweb-data:/data
+      - ./projects:/projects
+
+  # Optionaler Begleit-Service für Web-VSCode (code-server):
+  # code-server:
+  #   image: codercom/code-server:latest
+  #   container_name: mvweb-code-server
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8443:8080"
+  #   environment:
+  #     PASSWORD: "change-me-too"
+  #   volumes:
+  #     - ./projects:/projects
+
+volumes:
+  mvweb-data:
