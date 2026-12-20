@@ -10,6 +10,9 @@ import (
 
 func TestRoundTripRealProject1Data(t *testing.T) {
 	dataDir := filepath.Join("..", "..", "..", "projects", "Project1", "data")
+	if _, err := os.Stat(dataDir); err != nil {
+		t.Skipf("real Project1 data not available: %v", err)
+	}
 	files := []string{
 		"Actors.json",
 		"Classes.json",

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { flattenBlocks, unflattenCommands } from './converter';
 import { COMMAND_CATALOG, getCommandDef } from './catalog';
@@ -7,9 +7,12 @@ import { createDefaultBlock } from './defaults';
 import { formatBlockSummary } from './summary';
 import type { EventReferenceData, MVEventCommand, MVMapData } from './types';
 
+const map001Path = resolve(import.meta.dir, '../../../../../projects/Project1/data/Map001.json');
+const map002Path = resolve(import.meta.dir, '../../../../../projects/Project1/data/Map002.json');
+
 describe('MV Event Command Converter (lossless round-trip)', () => {
-  test('round-trips all real events in Project1 Map001.json', () => {
-    const raw = readFileSync(resolve(import.meta.dir, '../../../../../projects/Project1/data/Map001.json'), 'utf8');
+  test.skipIf(!existsSync(map001Path))('round-trips all real events in Project1 Map001.json', () => {
+    const raw = readFileSync(map001Path, 'utf8');
     const map = JSON.parse(raw) as MVMapData;
 
     for (const ev of map.events) {
@@ -22,8 +25,8 @@ describe('MV Event Command Converter (lossless round-trip)', () => {
     }
   });
 
-  test('round-trips all real events in Project1 Map002.json (including 108/408 chunks)', () => {
-    const raw = readFileSync(resolve(import.meta.dir, '../../../../../projects/Project1/data/Map002.json'), 'utf8');
+  test.skipIf(!existsSync(map002Path))('round-trips all real events in Project1 Map002.json (including 108/408 chunks)', () => {
+    const raw = readFileSync(map002Path, 'utf8');
     const map = JSON.parse(raw) as MVMapData;
 
     for (const ev of map.events) {

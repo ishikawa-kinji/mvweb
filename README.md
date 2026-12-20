@@ -49,6 +49,17 @@ Wichtige Umgebungsvariablen (siehe [docker-compose.yml](docker-compose.yml)):
 
 ---
 
+## Releases & Container (GitHub Actions)
+
+Beim Pushen eines Versions-Tags (z. B. `git tag v1.0.1 && git push origin v1.0.1`) baut der Release-Workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) auf einem einzelnen `ubuntu-latest`-Runner:
+
+- **Binaries & Prüfsummen** als GitHub-Release-Assets: `mvweb-linux-amd64`, `mvweb-windows-amd64.exe` und `checksums.txt` (SHA-256).
+- **Docker-Image** in der GitHub Container Registry: `ghcr.io/<owner>/<repo>:<version>` (sowie `:major.minor`, `:major` und `:latest`), erstellt aus der bereits kompilierten Binary über [.github/Dockerfile.release](.github/Dockerfile.release).
+
+Der CI-Workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) prüft Pushs und Pull Requests auf `main` mit Bun-/Go-Caching, `cancel-in-progress` und `paths-ignore` für reine Dokumentationsänderungen.
+
+---
+
 ## Lokale Entwicklung & Build
 
 Voraussetzungen: **Go** (1.27+), **Bun** (1.x), **Git**.

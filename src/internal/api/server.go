@@ -25,7 +25,8 @@ import (
 )
 
 // Version is the current semantic release version of mvweb.
-const Version = "1.0.0"
+// Overridden at build time via -ldflags "-X mvweb/internal/api.Version=<version>".
+var Version = "1.0.0"
 
 const (
 	maxAuthBodySize = 1 << 20  // 1 MiB

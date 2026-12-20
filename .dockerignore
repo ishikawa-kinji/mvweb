@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+projects/
+docs/
+dist-release/
+dist-docker/
+*.exe
+mvweb
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+src/web/node_modules/
+src/internal/webui/dist/*
+!src/internal/webui/dist/.gitkeep
